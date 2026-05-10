@@ -1,16 +1,6 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import Grid from "./components/grid";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -25,9 +15,22 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <head>
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+      </head>
+      <body className="min-h-[max(884px,100dvh)] flex flex-col">
+        <header className="docked full-width top-0 z-50 bg-white dark:bg-slate-950 border-b border-slate-100 dark:border-slate-800">
+          <div className="flex justify-center items  -center w-full px-6 py-4">
+          <h1 className="font-['Plus_Jakarta_Sans'] font-bold text-2xl font-black tracking-tight text-indigo-600 dark:text-indigo-400">Tic Tac Toe</h1>
+          </div>
+        </header>
+        <main className="flex-grow flex flex-col items-center justify-center px-4 py-8 max-w-lg mx-auto w-full">
+        <Grid/>
+        </main>
+        {children}
+      </body>
     </html>
   );
 }
